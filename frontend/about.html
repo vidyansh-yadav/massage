@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About HelpinHealth | Dedicated Male Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* Off-white background */
+        }
+        /* Custom gold gradient for accents */
+        .gold-gradient {
+            background: linear-gradient(90deg, #d4af37, #f0e68c); /* Standard Gold to Pale Gold */
+        }
+        .text-gold {
+            color: #d4af37; /* Gold color for text */
+        }
+    </style>
+</head>
+<body class="text-stone-800">
+
+    <header class="shadow-lg sticky top-0 z-50 bg-white">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <a href="#" class="text-2xl font-extrabold tracking-tight text-gold">HelpinHealth</a>
+
+            <div class="hidden md:flex space-x-8 font-semibold">
+                <a href="index.html" class="hover:text-amber-600 transition duration-300">Home</a>
+                <a href="about.html" class="text-amber-600 border-b-2 border-amber-600 pb-1">About Us</a>
+                <a href="service.html" class="hover:text-amber-600 transition duration-300">Services</a>
+                <a href="team.html" class="hover:text-amber-600 transition duration-300">Our Team</a>
+            </div>
+
+            <button class="md:hidden p-2 rounded-lg text-amber-600 hover:bg-amber-100 transition duration-300" onclick="toggleMenu()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-amber-100">Home</a>
+                <a href="about.html" class="block px-3 py-2 rounded-md text-base font-medium text-amber-600 bg-amber-50">About Us</a>
+                <a href="service.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-amber-100">Services</a>
+                <a href="team.html" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-amber-100">Our Team</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="relative bg-stone-900 py-16 sm:py-24 text-center">
+        <div class="absolute inset-0 opacity-70 bg-[url('https://placehold.co/1920x600/333333/d4af37?text=Professional+Spa+Setting')] bg-cover bg-center"></div>
+        <div class="relative container mx-auto px-4 z-10">
+            <h1 class="text-5xl sm:text-7xl font-extrabold text-white mb-4 drop-shadow-lg">
+                The HelpinHealth Difference
+            </h1>
+            <p class="text-xl sm:text-2xl text-amber-200 font-light max-w-3xl mx-auto">
+                Dedicated Wellness, Tailored for Men.
+            </p>
+        </div>
+    </section>
+
+    <main class="container mx-auto px-4 py-12 sm:py-20">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    <span class="text-gold">Our Philosophy:</span> Wellness, Man by Man
+                </h2>
+                <p class="mb-6 leading-relaxed text-lg">
+                    HelpinHealth was founded on the principle that men deserve a dedicated, professional space for therapeutic bodywork and deep relaxation. We move beyond generic spa experiences to offer services specifically calibrated for male physiology and stress points.
+                </p>
+                <p class="mb-6 leading-relaxed text-lg border-l-4 border-amber-500 pl-4 bg-amber-50 p-3 rounded-r-lg">
+                    Our **'Man by Man' approach** ensures every session is personalized. This means listening intently to your needs—whether it's recovering from a workout, relieving chronic tension, or simply finding a moment of peace—and crafting the perfect session with a skilled male therapist.
+                </p>
+                <a href="service.html" class="inline-block gold-gradient text-stone-900 font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition duration-300">
+                    See Our Specialized Services
+                </a>
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-2xl">
+                <img src="https://placehold.co/600x400/d4af37/ffffff?text=Professional+Male+Therapist" alt="Professional Male Therapist in spa setting" class="w-full h-auto object-cover">
+            </div>
+        </div>
+
+        <div class="mt-16 pt-10 border-t border-stone-300">
+            <h3 class="text-center text-3xl font-bold mb-10 text-stone-900">
+                The Three Pillars of HelpinHealth
+            </h3>
+            <div class="grid sm:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-amber-500">
+                    <div class="text-gold mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.012 5.3a2 2 0 0 0-2.024 0L2.614 9.084a1 1 0 0 0-.019 1.838l9.198 4.619a2 2 0 0 0 2.024 0z"/><path d="M22 10v6"/><path d="M16 12l2 1 2-1"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2 text-stone-900">Certified Expertise</h4>
+                    <p class="text-stone-600">
+                        Our entire team of male therapists is highly certified and specializes in deep tissue, sports recovery, and relaxation techniques relevant to the male body. You are in professional hands.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-amber-500">
+                    <div class="text-gold mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-half"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 22V2"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2 text-stone-900">Discretion & Trust</h4>
+                    <p class="text-stone-600">
+                        We prioritize your privacy and comfort. Our dedicated spa environment is designed for discretion, ensuring a tranquil and judgment-free escape from the everyday pressures of life.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-xl hover:shadow-2xl transition duration-300 border-t-4 border-amber-500">
+                    <div class="text-gold mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-hand-heart"><path d="M11 14H6a2 2 0 0 0-2 2v6"/><path d="M19 14h-7c-1.1 0-2 .9-2 2v6h6.5l3.5-7c1.5-2.5-2-7-5.5-5.5z"/><path d="M14 2c2.7.7 4.7 2.8 5 5"/></svg>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-2 text-stone-900">Holistic Relaxation</h4>
+                    <p class="text-stone-600">
+                        Beyond the physical benefits, our sessions are crafted to support mental well-being, reducing stress, improving sleep quality, and restoring your focus and energy.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="gold-gradient text-stone-900 py-12 text-center rounded-lg mx-auto max-w-7xl mb-12 shadow-inner">
+        <h3 class="text-3xl font-bold mb-3">Ready to Experience the Difference?</h3>
+        <p class="mb-6 text-lg">Book your specialized session today and take the first step toward lasting wellness.</p>
+        <a href="team.html" class="inline-block bg-stone-900 text-amber-300 font-extrabold py-3 px-8 rounded-full shadow-lg hover:bg-stone-800 transition duration-300 transform hover:scale-[1.05]">
+            View Availability
+        </a>
+    </section>
+
+    <footer class="bg-stone-900 text-stone-400 py-10">
+        <div class="container mx-auto px-4">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+                
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-3">Quick Links</h5>
+                    <div class="space-y-2 text-sm">
+                        <a href="#" class="block hover:text-amber-500 transition duration-300">Privacy Policy</a>
+                        <a href="#" class="block hover:text-amber-500 transition duration-300">Terms of Service</a>
+                        <a href="#" class="block hover:text-amber-500 transition duration-300">Contact Us</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-3">Contact Us</h5>
+                    <div class="space-y-2 text-sm">
+                        <p>Phone: <a href="tel:+15551234567" class="hover:text-amber-500 transition duration-300">(555) 123-4567</a></p>
+                        <p>Email: <a href="mailto:info@helpinhealthspa.com" class="hover:text-amber-500 transition duration-300">info@helpinhealthspa.com</a></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-lg font-bold text-white mb-3">Our Location 📍</h5>
+                    <address class="not-italic text-sm space-y-1">
+                        <p>1234 Wellness Drive, Suite 200</p>
+                        <p>Metropolis, State 90210</p>
+                        <a href="https://maps.app.goo.gl/YourBusinessLocation" target="_blank" class="inline-block mt-2 text-amber-400 font-medium hover:text-amber-500 transition duration-300 border-b border-amber-400">
+                            View on Map
+                        </a>
+                    </address>
+                </div>
+
+            </div>
+
+            <div class="pt-6 border-t border-stone-700 text-center">
+                <p class="text-sm">&copy; 2025 HelpinHealth Spa Services. All rights reserved. | Dedicated to Professional Male Wellness.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            // Tailwind CSS 'hidden' class hides the element (display: none)
+            mobileMenu.classList.toggle('hidden');
+        }
+    </script>
+
+</body>
+</html>

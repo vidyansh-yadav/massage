@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help in Health - Premium Massage & Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+/* GLOBAL */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- ADDED NAV BAR STYLES --- */
+.navbar {
+    background: #000;
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+    position: sticky; /* Keeps the nav bar at the top */
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #FFD700;
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #FFD700;
+}
+
+/* Hamburger Menu Icon */
+.hamburger {
+    display: none; /* Hidden by default on desktop */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+}
+
+.hamburger div {
+    width: 100%;
+    height: 3px;
+    background-color: #FFD700;
+    transition: all 0.3s linear;
+}
+
+/* Mobile Nav Links */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Hide desktop links */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Position below the navbar */
+        left: 0;
+        width: 100%;
+        background: #111;
+        border-top: 1px solid rgba(255, 215, 0, 0.2);
+        padding: 20px 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+    }
+
+    .nav-links.active {
+        display: flex; /* Show mobile menu */
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .hamburger {
+        display: flex; /* Show hamburger icon */
+    }
+}
+/* --- END NAV BAR STYLES --- */
+
+
+/* HEADER */
+header {
+    background: #000;
+    color: #FFD700;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+}
+header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1350&q=80') no-repeat center/cover;
+    opacity: 0.2;
+}
+header h1 {
+    position: relative;
+    z-index: 2;
+    font-size: 3rem;
+    margin: 0;
+}
+header p {
+    position: relative;
+    z-index: 2;
+    color: #ddd;
+    font-size: 1.2rem;
+}
+/* ... (rest of the original CSS) ... */
+
+/* SERVICE GRID */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* SERVICE CARD */
+.service-card {
+    background: #111;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid rgba(255,215,0,0.2);
+    box-shadow: 0 0 20px rgba(255,215,0,0.1);
+    transition: .3s;
+    position: relative;
+}
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(255,215,0,0.35);
+}
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #FFD700, #ffbf00);
+}
+
+/* CARD IMAGE */
+.service-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+/* CARD HEADING */
+.service-card h3 {
+    color: #FFD700;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+/* LIST */
+.service-card ul {
+    list-style: none;
+    padding: 0;
+}
+.service-card li {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+.price {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+/* TEXT */
+.service-card p {
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* BUTTONS */
+.book-btn {
+    background: #FFD700;
+    color: #000;
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.book-btn:hover {
+    background: #ffcc00;
+}
+
+/* ABOUT SECTION */
+.about {
+    background: #111;
+    margin-top: 40px;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,215,0,0.2);
+    box-shadow: 0 0 15px rgba(255,215,0,0.1);
+}
+.about h2 {
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+.about p {
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+/* FOOTER */
+footer {
+    background: #000;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid rgba(255,215,0,0.1);
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000; /* Ensure modal is on top */
+}
+
+.modal-content {
+    background: #111;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid rgba(255,215,0,0.3);
+    box-shadow: 0 0 25px rgba(255,215,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-content h2 {
+    color: #FFD700;
+}
+
+.modal-content label {
+    color: #FFD700;
+    font-weight: bold;
+    display: block; /* Make label take full width */
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.modal-content input,
+.modal-content select {
+    background: #222;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    width: 100%; /* Make inputs take full width */
+    box-sizing: border-box; /* Include padding/border in width */
+}
+
+.modal-content button {
+    background: #FFD700;
+    color: #000;
+    padding: 12px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 20px;
+    width: 100%;
+    border: none;
+}
+.modal-content button:hover {
+    background: #ffcc00;
+}
+
+.close {
+    color: #FFD700;
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+    align-self: flex-end; /* Align close button to the top right */
+    margin-top: -15px; /* Adjust close button position */
+    margin-right: -15px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    header h1 { font-size: 2.2rem; }
+    .services { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">Help in Health</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+                <li><a href="about.html" onclick="closeMenu()">About</a></li>
+                <li><a href="team.html" onclick="closeMenu()">Team</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header id="home">
+        <div class="container">
+            <h1>Help in Health</h1>
+            <p>Relax, Rejuvenate, and Revive with Our Premium Massage Therapies</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="services" id="services"> 
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Full Body Massage">
+                <h3>💆‍♂️ Full Body Massage (Oil / Cream / Dry)</h3>
+                <ul>
+                    <li>60 Minutes – <span class="price">₹1500</span></li>
+                    <li>90 Minutes – <span class="price">₹2000</span></li>
+                    <li>120 Minutes – <span class="price">₹2500</span></li>
+                </ul>
+                <p>Indulge in a soothing full-body experience tailored to your preferences, using premium oils, creams, or dry techniques for ultimate relaxation.</p>
+                <button class="book-btn" onclick="openModal('Full Body Massage')">Book Now</button>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Deep Tissue Massage">
+                <h3>🪷 Deep Tissue Massage</h3>
+                <ul>
+                    <li>60 Minutes – <span class="price">₹1800</span></li>
+                    <li>90 Minutes – <span class="price">₹2300</span></li>
+                    <li>120 Minutes – <span class="price">₹2800</span></li>
+                </ul>
+                <p>Target deep muscle layers to relieve chronic pain, tension, and knots with our expert deep tissue therapy.</p>
+                <button class="book-btn" onclick="openModal('Deep Tissue Massage')">Book Now</button>
+            </div>
+            <div class="service-card">
+                <img src="neck massage.jpeg" alt="Head, Neck & Shoulder Massage">
+                <h3>💧 Head, Neck & Shoulder Massage</h3>
+                <ul>
+                    <li>30 Minutes – <span class="price">₹800</span></li>
+                    <li>45 Minutes – <span class="price">₹1100</span></li>
+                </ul>
+                <p>Ease stress and tension in your upper body with focused massage on head, neck, and shoulders.</p>
+                <button class="book-btn" onclick="openModal('Head, Neck & Shoulder Massage')">Book Now</button>
+            </div>
+            <div class="service-card">
+                <img src="feet.jpeg" alt="Foot Reflexology">
+                <h3>🦶 Foot Reflexology</h3>
+                <ul>
+                    <li>30 Minutes – <span class="price">₹700</span></li>
+                    <li>60 Minutes – <span class="price">₹1200</span></li>
+                </ul>
+                <p>Stimulate reflex points on your feet to promote overall wellness and relieve foot fatigue.</p>
+                <button class="book-btn" onclick="openModal('Foot Reflexology')">Book Now</button>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Body Scrub & Massage Combo">
+                <h3>✨ Body Scrub & Massage Combo</h3>
+                <ul>
+                    <li>90 Minutes – <span class="price">₹3000</span></li>
+                    <li>120 Minutes – <span class="price">₹3500</span></li>
+                </ul>
+                <p>Exfoliate and rejuvenate with a luxurious body scrub followed by a relaxing massage for glowing skin and deep relaxation.</p>
+                <button class="book-btn" onclick="openModal('Body Scrub & Massage Combo')">Book Now</button>
+            </div>
+        </section>
+        
+        <section class="about team-section" id="team-section">
+            <h2>Our Dedicated Team 🌟</h2>
+            <p>Meet the skilled professionals at Help in Health. Our licensed therapists are committed to personalized care and bringing the highest quality of relaxation and therapeutic treatment to every session. We believe in continuous training and staying updated on the latest wellness techniques.</p>
+            <p>Trust your well-being to experts who truly care.</p>
+        </section>
+
+        <section class="about" id="about">
+            <h2>About Help in Health</h2>
+            <p>At Help in Health, we are dedicated to providing top-tier wellness experiences in the heart of the city. Our skilled therapists use only the finest techniques and products to ensure you leave feeling refreshed and revitalized. Whether you're seeking relief from daily stress or a pampering treat, our services are designed to cater to your unique needs. Book your session today and discover the ultimate in relaxation and self-care.</p>
+            <p>We pride ourselves on a professional, hygienic environment with personalized attention. Our team is trained in various massage modalities to deliver exceptional results. Experience the difference with Help in Health – where luxury meets wellness.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Help in Health. All rights reserved. | Contact: info@helpinhealth.com | Phone: +91-123-456-7890</p>
+    </footer>
+
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Book Your Session</h2>
+            <form id="bookingForm">
+                <label for="service">Service:</label>
+                <select id="service" name="service" required>
+                    <option value="Full Body Massage">Full Body Massage</option>
+                    <option value="Deep Tissue Massage">Deep Tissue Massage</option>
+                    <option value="Head, Neck & Shoulder Massage">Head, Neck & Shoulder Massage</option>
+                    <option value="Foot Reflexology">Foot Reflexology</option>
+                    <option value="Body Scrub & Massage Combo">Body Scrub & Massage Combo</option>
+                </select>
+
+                <label for="duration">Duration:</label>
+                <select id="duration" name="duration" required>
+                    <option value="">Select Duration</option>
+                </select>
+                
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Name" required>
+                
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Number" required>
+                
+                <label for="email">Email (Optional):</label>
+                <input type="email" id="email" name="email" placeholder="gmail-id">
+
+                <label for="address">Address:</label>
+                <input type="text" id="address" name="address" placeholder="Address" required>
+
+                <button type="submit">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+<script>
+/* -----------------------
+  BACKEND BASE URL
+-------------------------*/
+const BACKEND_BASE_URL = "http://localhost:5000";
+
+/* -----------------------
+  SAVE TO LOCAL STORAGE
+-------------------------*/
+function saveBookingToLocalStorage(formDataObj) {
+    const booking = {
+        timestamp: new Date().toISOString(),
+        service: formDataObj.service,
+        duration: formDataObj.duration,
+        clientName: formDataObj.name,
+        clientPhone: formDataObj.phone,
+        clientEmail: formDataObj.email,
+        clientAddress: formDataObj.address
+    };
+
+    let bookings = JSON.parse(localStorage.getItem("serviceBookings")) || [];
+    bookings.push(booking);
+    localStorage.setItem("serviceBookings", JSON.stringify(bookings));
+}
+
+/* -----------------------
+  HAMBURGER NAV
+-------------------------*/
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+/* -----------------------
+  OPEN CLOSE MODAL
+-------------------------*/
+function openModal(service) {
+    document.getElementById("service").value = service;
+    updateDurations(service);
+    document.getElementById("bookingModal").style.display = "flex";
+}
+function closeModal() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+/* -----------------------
+  SERVICE → DURATION SYSTEM
+-------------------------*/
+function updateDurations(service) {
+    const durationSelect = document.getElementById("duration");
+    durationSelect.innerHTML = '<option value="">Select Duration</option>';
+
+    if (service === "Full Body Massage" || service === "Deep Tissue Massage") {
+        durationSelect.innerHTML += `
+            <option value="60 Minutes">60 Minutes</option>
+            <option value="90 Minutes">90 Minutes</option>
+            <option value="120 Minutes">120 Minutes</option>
+        `;
+    } 
+    else if (service === "Head, Neck & Shoulder Massage") {
+        durationSelect.innerHTML += `
+            <option value="30 Minutes">30 Minutes</option>
+            <option value="45 Minutes">45 Minutes</option>
+        `;
+    } 
+    else if (service === "Foot Reflexology") {
+        durationSelect.innerHTML += `
+            <option value="30 Minutes">30 Minutes</option>
+            <option value="60 Minutes">60 Minutes</option>
+        `;
+    } 
+    else if (service === "Body Scrub & Massage Combo") {
+        durationSelect.innerHTML += `
+            <option value="90 Minutes">90 Minutes</option>
+            <option value="120 Minutes">120 Minutes</option>
+        `;
+    }
+}
+
+document.getElementById("service").addEventListener("change", function() {
+    updateDurations(this.value);
+});
+
+/* -----------------------
+  FINAL BOOKING SUBMISSION
+-------------------------*/
+document.getElementById("bookingForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    if (data.duration === "") {
+        alert("Please select a duration!");
+        return;
+    }
+
+    /* STEP 1 — Local Storage (Client priority) */
+    saveBookingToLocalStorage(data);
+    console.log("Saved to LocalStorage:", data);
+
+    /* STEP 2 — Send to MongoDB */
+    try {
+        const response = await fetch(`${BACKEND_BASE_URL}/api/booking/add`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                serviceType: "Service Booking",
+                workerOrTeam: data.service,
+                clientName: data.name,
+                clientPhone: data.phone,
+                clientEmail: data.email,
+                clientAddress: data.address,
+                serviceDetails: `Duration: ${data.duration}`
+            })
+        });
+
+        if (response.ok) {
+            console.log("Saved to MongoDB Successfully!");
+            alert("Congratulations! Your booking is successful.");
+        } else {
+            console.warn("MongoDB Save Failed:", await response.json());
+            alert("Booking saved locally. Server issue, try later.");
+        }
+    } catch (error) {
+        console.error("Server Error:", error);
+        alert("Booking saved locally (Server Offline).");
+    }
+
+    closeModal();
+    e.target.reset();
+});
+
+/* CLOSE MODAL ON BACKDROP */
+window.onclick = function(event) {
+    if (event.target === document.getElementById("bookingModal")) {
+        closeModal();
+    }
+};
+</script>
+</body>
+</html>

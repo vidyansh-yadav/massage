@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpinhealth - Elite Men’s Massage</title>
+
+    <meta name="description"
+        content="Elite pampering and professional men’s massage services at your home. Book trusted therapists now.">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <style>
+        /* 🎨 CSS Variables for Theming */
+        :root {
+            /* Dark Mode (Default) - Black and Gold */
+            --bg-primary: #000;
+            --bg-secondary: #111;
+            --bg-card: #1a1a1a;
+            --bg-modal: #111;
+            --text-main: #fff;
+            --text-secondary: #ddd;
+            --text-highlight: #FFD700;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-shadow: rgba(255, 215, 0, 0.1);
+            --input-bg: #222;
+            --input-color: #fff;
+            
+            /* Review Section Colors adjusted to Dark Theme */
+            --review-bg-primary: var(--bg-primary); 
+            --review-bg-secondary: var(--bg-card); 
+            --review-text-main: #000; /* White Card/Black Text Fix */
+            --review-text-secondary: #333; /* White Card/Dark Grey Text Fix */
+            --review-star-color: var(--text-highlight);
+            --review-arrow-color: #dddddd; /* Lighter arrow for better visibility on white card*/
+        }
+
+        /* ☀️ Light Mode Overrides */
+        .light-mode {
+            --bg-primary: #f0f0ff;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-modal: #f8f8f8;
+            --text-main: #333;
+            --text-secondary: #555;
+            --text-highlight: #b8860b;
+            --border-color: rgba(0, 0, 0, 0.1);
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --input-bg: #eee;
+            --input-color: #000;
+            
+            /* Review Section Colors in Light Theme */
+            --review-bg-primary: var(--bg-primary);
+            --review-bg-secondary: var(--bg-card);
+            --review-text-main: var(--text-main);
+            --review-text-secondary: var(--text-secondary);
+            --review-star-color: var(--text-highlight);
+            --review-arrow-color: #dddddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background 0.5s, color 0.5s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 🌟 NAVBAR BASE */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-highlight);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Desktop Nav Links */
+        .nav-links a {
+            margin-left: 25px;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-highlight);
+        }
+
+        /* Hamburger Icon */
+        .menu-icon {
+            display: none;
+            font-size: 28px;
+            color: var(--text-highlight);
+            cursor: pointer;
+        }
+
+        /* 🌙 THEME TOGGLE BUTTON */
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-highlight);
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-left: 20px;
+            transition: transform 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        /* Mobile dropdown menu */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            background: var(--bg-primary);
+            position: absolute;
+            top: 70px;
+            left: 0;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+            animation: fadeDown 0.3s ease;
+            z-index: 9998;
+        }
+
+        .mobile-menu a {
+            color: var(--text-highlight);
+            text-align: center;
+            padding: 14px 0;
+            font-size: 1.1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu.show-menu {
+            display: flex;
+        }
+
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 📱 MOBILE VIEW */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            /* Group theme toggle with menu icon for better layout */
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .theme-toggle {
+                margin-left: 10px;
+                
+            }
+        }
+
+
+
+        /* 💆 HERO SECTION */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 80px 10%;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            background-image: url('face.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: var(--text-main);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(0.3px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 550px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-highlight);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content span {
+            color: var(--text-main);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #FFD700, #ffb800);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ffcc00;
+            transform: scale(1.05);
+        }
+
+        /* -------------------------------------------------- */
+        /* ⭐ UPDATED Happy Clients / Reviews Section (Dark Theme) */
+        /* -------------------------------------------------- */
+        .stats {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--review-bg-primary); /* Black BG */
+            position: relative;
+            color: var(--review-text-main);
+        }
+
+        .stats h2 {
+            color: var(--review-text-main);
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: left;
+            padding: 0 5%;
+        }
+
+        .review-rating-summary {
+            text-align: left;
+            padding: 0 5%;
+        }
+        
+        .review-rating-summary .star {
+            color: var(--review-star-color);
+            font-size: 3.5rem;
+            margin-right: 15px;
+        }
+
+        .review-rating-summary h3 {
+            display: inline-block;
+            font-size: 4.5rem;
+            font-weight: 700;
+            vertical-align: top;
+            line-height: 1;
+            margin-top: 5px;
+            color: var(--review-text-main);
+        }
+
+        .review-rating-summary p {
+            color: var(--review-text-secondary);
+            font-size: 1rem;
+            margin-left: 70px;
+        }
+
+        .review-slider {
+            overflow-x: auto;
+            max-width: 100%;
+            margin: 40px 0;
+            position: relative;
+            padding: 0 5%;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; 
+        }
+
+        .review-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .reviews-container {
+            display: flex;
+            gap: 25px;
+            width: fit-content;
+            padding-bottom: 20px;
+        }
+
+        /* Review Card (Now explicitly using white background/dark text variables) */
+        .review-card {
+            flex: 0 0 320px;
+            min-height: 300px; 
+            background-color: white; /* Card BG is always white now */
+            border-radius: 12px;
+            padding: 25px 25px;
+            color: black; /* Text is black */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+            transition: transform 0.3s ease;
+            position: relative;
+            text-align: left;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.1); 
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .reviewer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ccc;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+
+        .reviewer-info h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--review-text-main); /* Black */
+        }
+
+        .reviewer-info .rating-stars {
+            color: var(--review-star-color);
+            font-size: 0.9rem;
+        }
+
+        .review-card p {
+            font-size: 0.95rem;
+            color: var(--review-text-secondary); /* Dark Grey */
+            line-height: 1.6;
+        }
+
+        /* Hiding original slider navigation as per new design */
+        .slider-nav {
+            display: none !important;
+        }
+        
+        /* Navigation Arrows on Review Card (Global Arrows) */
+        .review-nav-arrows {
+            /* Position changed to be central and below the slider wrapper */
+            display: flex;
+            gap: 10px;
+        }
+        
+        .review-nav-arrows div {
+            width: 40px; /* Made slightly bigger */
+            height: 40px;
+            background: var(--review-arrow-color); /* Light grey BG */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--text-highlight); /* Gold Arrow Icon */
+            font-size: 1rem;
+            transition: background 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .review-nav-arrows div:hover {
+            background: #cccccc; 
+        }
+
+        /* 📱 MOBILE VIEW FIXES for Reviews */
+        @media (max-width: 768px) {
+            .review-slider {
+                padding: 0 5%;
+            }
+
+            .review-card {
+                flex: 0 0 90vw; 
+                max-width: 400px; 
+            }
+            
+            .stats h2 {
+                padding: 0 5%;
+                font-size: 2rem;
+            }
+            
+            .review-rating-summary {
+                padding: 0 5%;
+            }
+
+            .review-rating-summary .star {
+                font-size: 3rem;
+            }
+
+            .review-rating-summary h3 {
+                font-size: 3.8rem;
+            }
+            
+            .review-rating-summary p {
+                margin-left: 60px;
+            }
+        }
+        /* End of Review Section Styles */
+        /* -------------------------------------------------- */
+
+
+        /* 🧘 Services Section */
+        .services {
+            background: var(--bg-primary);
+            text-align: center;
+            padding: 80px 10%;
+        }
+
+        .services h2 {
+            color: var(--text-highlight);
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .service-card .content-box {
+            padding: 0 15px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 160px;
+            justify-content: space-between;
+        }
+
+        .service-card h3 {
+            color: var(--text-highlight);
+            margin: 15px 0 5px;
+            text-align: left;
+            width: 100%;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            text-align: left;
+            width: 100%;
+        }
+
+
+        /* 📞 Booking Popup */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+
+        .modal-content {
+            background: var(--bg-modal);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--input-color);
+        }
+
+        .close {
+            color: var(--text-highlight);
+            font-size: 20px;
+            cursor: pointer;
+            float: right;
+        }
+
+        /* -------------------------------------------------- */
+        /* ✍️ UPDATED Footer Styles (Dark Theme) */
+        /* -------------------------------------------------- */
+        .footer-image-style {
+            background: var(--bg-secondary); /* Darker BG */
+            padding: 40px 10%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .footer-brand-city {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .footer-brand-city .brand-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-highlight); /* Gold Text */
+        }
+
+        .footer-brand-city .city-list {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 2;
+        }
+        
+        .footer-brand-city .city-list span {
+                margin-right: 10px;
+                white-space: nowrap;
+                display: inline-block;
+        }
+
+        .footer-main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding-top: 30px;
+        }
+
+        .footer-section {
+            width: 30%;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-section {
+                width: 100%;
+            }
+        }
+
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-highlight); /* Gold Text */
+        }
+
+        .footer-section p, .footer-section a {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            display: block;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--text-highlight); /* Gold Hover */
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .contact-info strong {
+            color: var(--text-main);
+        }
+
+        .social-media a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.4rem;
+            color: var(--text-highlight); /* Gold Icons */
+        }
+        
+        .social-media a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-copy {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .footer-copy a {
+            display: inline;
+            color: var(--text-highlight);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <i class="fas fa-spa"></i> helpinhealth
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="team.html">Our Team</a>
+                <a href="service.html">Services</a>
+                <a href="about.html">about</a>
+                <a href="admin.html">Admin</a>
+            </div>
+
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-sun"></i> </button>
+&nbsp;
+&nbsp;
+
+            <div class="menu-icon" id="menuIcon">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="team.html">Our Team</a>
+        <a href="service.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="admin.html">Admin</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Elite Pampering for <span>Men, by Men!</span></h1>
+            <p>Delivered anywhere you are. Book professional massage therapists 
+                from the comfort of your home and
+                feel rejuvenated instantly.</p>
+            <button class="btn" id="bookBtn"><i class="fas fa-hand-sparkles">
+                
+            </i> Book a Massage</button>
+        </div>
+    </section>
+
+<section class="stats">
+        <h2 style="color: white;">Love from our customers</h2>
+        <div class="review-rating-summary">
+            <i class="fas fa-star star"></i>
+            <h3 style="color: white;">4.5</h3>
+            <p style="color: white;">49.6K reviews</p>
+            <p style="margin-left: 0; margin-top: 20px; color: white;" >Let's Get Social <i class="fas fa-heart" style="color: #ff385c;"></i></p>
+            <div style="display: flex; margin-top: 10px;">
+                <a href="#" style="color: var(--text-highlight); margin-right: 15px; color: white;"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" style="color: white; margin-right: 15px;"><i class="fab fa-instagram"></i></a>
+                <a href="#" style="color: var(--text-highlight); margin-right: 15px ; color: white;"><i class="fab fa-twitter"></i></a>
+                <a href="https://vidyansh-yadav.github.io/myportfolio/" style="color: var(--text-highlight); color: white;"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="review-slider">
+            <div class="reviews-container" id="reviewsContainer">
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="arjunmehta.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Arjuan-Kumar</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>My experience with helpinhealth was awesome. Complete finishing was there in waxing and threading. My first helpinhealth spa experience with helpinhealth was fabulous. I used this app for the first time and loved it. This was a very wonderful experience from beginning to end. I would highly recommend her.</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="rohit.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Rohit Sharma</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Absolutely amazing experience! The therapist was highly skilled and the convenience of an at-home session is unbeatable. Highly recommended for busy professionals.</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="Arjun.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Arjun Mehta</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Professional service, clean setup, and pure relaxation. 10/10! I felt completely renewed afterwards. I tried the deep tissue massage and it was incredible.</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="karan.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Karan Patel</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>The massage was top-notch, worth every penny! I highly recommend the full body deep tissue option. The therapist arrived on time and was very polite.</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="vishal.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Vishal Singh</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Unbelievable stress relief. The therapist was attentive to my problem areas.
+                         Best mobile massage service I've tried. Booking was simple through the app.</p>
+                </div>
+                
+                <div class="review-card">
+                    <div class="reviewer-header">
+                        <img src="gautam.jpg" alt="Reviewer Image" class="reviewer-img">
+                        <div class="reviewer-info">
+                            <h4>Gautam Adani</h4>
+                            <div class="rating-stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Prompt arrival, discreet, and exceptionally talented. This is luxury wellness defined. I'm a repeat client now. The quality of products used was also excellent.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div class="review-nav-arrows slider-controls" style="position: relative; justify-content: center;
+         width: 100%; display: flex; margin-top: 20px;">
+            <div id="prevBtn" style="margin-right: 10px;"><i class="fas fa-arrow-left"></i></div>
+            <div id="nextBtn"><i class="fas fa-arrow-right"></i></div>
+        </div>
+        
+    </section>
+
+    <section class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <img src="face.jpg" alt="Full Body Massage">
+                <div class="content-box">
+                    <h3>Full Body Massage</h3>
+                    <p>Deep relaxation massage that relieves stress and refreshes your energy.</p>
+                    <button class="btn request-callback-btn">Request Callback</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="neck massage.jpeg" alt="Head & Shoulder">
+                <div class="content-box">
+                    <h3>Head & Shoulder Massage</h3>
+                    <p>Perfect for tension release and neck relaxation.</p>
+                    <button class="btn request-callback-btn">Request Callback</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <img src="foot massage.jpeg" alt="Foot Reflexology">
+                <div class="content-box">
+                    <h3>Foot Reflexology</h3>
+                    <p>Rejuvenate your body with our therapeutic foot massage sessions.</p>
+                    <button class="btn request-callback-btn">Request Callback</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 style="color:var(--text-highlight);">Book Your Massage</h2>
+            <input type="text" placeholder="Your Name">
+            <input type="email" placeholder="Your Email">
+            <input type="text" placeholder="Preferred Service">
+            <button class="btn" style="width:100%;">Submit Booking</button>
+        </div>
+    </div>
+
+    <footer class="footer-image-style">
+        <div class="footer-brand-city">
+            <div class="brand-text">100% Purely Bhartiya Brand🇮🇳</div>
+            <div class="brand-text">We Are Live In 50+ Cities</div>
+            <div class="city-list">
+                <span>Agra</span> | <span>Ahmedabad</span> | <span>Aligarh</span> | 
+                <span>Amritsar</span> | <span>Bareilly</span> | <span>Bengaluru</span> 
+                | <span>Bhagalpur</span> | <span>Bhopal</span> | <span>Bhubaneswar</span>
+                 | <span>Chandigarh</span> | <span>Cuttack</span> | <span>Dehradun</span>
+                  | <span>Delhi</span> | <span>Faridabad</span> | <span>Gandhinagar</span>
+                   | <span>Ghaziabad</span> | <span>Gorakhpur</span> | <span>Greater Noida</span>
+                    | <span>Gurugram</span> | <span>Gwalior</span> | <span>Haridwar</span> |
+                     <span>Haldwani</span> | <span>Hyderabad</span> | <span>Indore</span> | 
+                     <span>Jabalpur</span> | <span>Jaipur</span> | <span>Jammu</span> | 
+                     <span>Jhansi</span> | <span>Kanpur</span> | <span>Lucknow</span> |
+                      <span>Ludhiana</span> | <span>Meerut</span> | <span>Mohali</span> |
+                       <span>Moradabad</span> | <span>Mumbai</span> | <span>Mysuru</span> |
+                        <span>Nagpur</span> | <span>Noida</span> | <span>Patna</span> | 
+                        <span>Panchkula</span> | <span>Prayagraj</span> | <span>Pune</span>
+                         | <span>Raipur</span> | <span>Roorkee</span> | <span>Rudrapur</span>
+                          | <span>Srinagar</span> | <span>Tirupati</span> | <span>Ujjain</span>
+                           | <span>Varanasi</span> | <span>Vijayawada</span> | <span>Zirakpur</span>
+                            | <span>New Delhi</span>
+            </div>
+        </div>
+
+        <div class="footer-main-content">
+            <div class="footer-section">
+                <h3>About helpinhealth</h3>
+                <p>Helpinhealth is India's Prominent Elite Men's Massage at Home service. 
+                    Our commitment is to deliver top-level wellness and relaxation at your
+                     doorstep with professional therapists.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="about.html">About Us</a>
+                <a href="service.html">Helpinhealth Services</a>
+                <a href="https://vidyansh-yadav.github.io/myportfolio/">Corporate Wellness</a>
+                <a href="https://vidyansh-yadav.github.io/myportfolio/">Register as a Professional</a>
+                <a href="#">Careers</a>
+                <a href="#">Blog</a>
+                <a href="#">Privacy policy</a>
+            </div>
+
+            <div class="footer-section contact-info">
+                <h3>Facing issues? Reach us out at:</h3>
+                <p><strong>Contact Us:</strong> +91 9811282542</p>
+                <p><strong>Support:</strong> support@helpinhealth.com</p>
+                
+                <h3 style="margin-top: 20px;">Show some love <i class="fas fa-heart"
+                     style="color: #ff385c;"></i> on social media</h3>
+                <div class="social-media">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-copy">
+            Copyright 2024 Helpinhealth. Powered By: Helpinhealth Technologies Pvt. Ltd. 
+            | For Website Design Contact:
+             <a href="https://www.instagram.com/vidyansh_yadav_0?igsh=MTkxMmhieHFkb2Y1Ng=="
+              target="_blank">vidyansh_yadav_0</a>
+        </div>
+    </footer>
+
+
+    <script>
+        const menuIcon = document.getElementById("menuIcon");
+        const mobileMenu = document.getElementById("mobileMenu");
+        const themeToggle = document.getElementById("themeToggle");
+        const body = document.body;
+
+        // 📞 Admin Phone Number (for call button)
+        const ADMIN_PHONE_NUMBER = '9811282542';
+
+
+        // ⭐ Theme Toggle Functionality
+        function toggleTheme() {
+            body.classList.toggle("light-mode");
+            const isLightMode = body.classList.contains("light-mode");
+
+            // Save preference to localStorage
+            localStorage.setItem("theme", isLightMode ? "light" : "dark");
+
+            // Update icon
+            themeToggle.querySelector('i').className = isLightMode ? "fas fa-moon" : "fas fa-sun";
+        }
+
+        // Load saved theme preference on page load
+        (function loadTheme() {
+            const savedTheme = localStorage.getItem("theme");
+            if (savedTheme === "light") {
+                body.classList.add("light-mode");
+                themeToggle.querySelector('i').className = "fas fa-moon";
+            } else {
+                // Default to dark mode if nothing is saved or it's 'dark'
+                themeToggle.querySelector('i').className = "fas fa-sun";
+            }
+        })();
+
+        // Attach event listener
+        themeToggle.addEventListener("click", toggleTheme);
+
+
+        // Hamburger functionality
+        menuIcon.addEventListener("click", () => {
+            mobileMenu.classList.toggle("show-menu");
+        });
+
+        /* ⭐ UNIVERSAL SAVE FUNCTION (same format as admin table) */
+        function saveBooking(data) {
+            const booking = {
+                timestamp: new Date().toLocaleString(),
+                service: data.service || "N/A",
+                duration: "N/A",
+                name: data.name || "N/A",
+                address: "N/A",
+                phone: "N/A",
+                email: data.email || "N/A"
+            };
+
+            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+            bookings.push(booking);
+            localStorage.setItem("bookings", JSON.stringify(bookings));
+        }
+
+
+        /* ⭐ MODAL OPEN & CLOSE */
+        const bookBtn = document.getElementById("bookBtn");
+        const modal = document.getElementById("bookingModal");
+        const closeModal = document.getElementById("closeModal");
+
+        bookBtn.addEventListener("click", () => {
+            modal.style.display = "flex";
+        });
+
+        closeModal.addEventListener("click", () => {
+            modal.style.display = "none";
+        });
+
+        window.onclick = (e) => {
+            if (e.target === modal) modal.style.display = "none";
+        };
+
+
+        /* ⭐ FINAL BOOKING SUBMISSION */
+        document.querySelector(".modal-content button").addEventListener("click", () => {
+            const name = document.querySelector(".modal-content input:nth-child(2)").value;
+            const email = document.querySelector(".modal-content input:nth-child(3)").value;
+            const service = document.querySelector(".modal-content input:nth-child(4)").value;
+
+            if (name.trim() === "" || service.trim() === "") {
+                alert("Please fill in required fields (Name and Preferred Service)!");
+                return;
+            }
+
+            const data = { name, email, service };
+            saveBooking(data); // 🔥 SAVE TO LOCAL STORAGE
+
+            alert("Booking saved successfully! We will contact you soon.");
+
+            // Reset & Close
+            modal.style.display = "none";
+            document.querySelector(".modal-content input:nth-child(2)").value = "";
+            document.querySelector(".modal-content input:nth-child(3)").value = "";
+            document.querySelector(".modal-content input:nth-child(4)").value = "";
+        });
+
+
+        /* 📞 NEW: REQUEST CALLBACK BUTTON HANDLER */
+        document.querySelectorAll('.request-callback-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // This line will attempt to initiate a phone call on mobile devices
+                window.location.href = `tel:${ADMIN_PHONE_NUMBER}`;
+            });
+        });
+
+
+/* 📞 NEW: REQUEST CALLBACK BUTTON HANDLER */
+document.querySelectorAll('.request-callback-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        // This line will attempt to initiate a phone call on mobile devices
+        window.location.href = `tel:${ADMIN_PHONE_NUMBER}`;
+    });
+});
+
+
+/* 🌟 UPDATED: REVIEW SLIDER LOGIC */
+const reviewsContainer = document.getElementById('reviewsContainer');
+// .review-slider  reviewsContainer  parent 
+const sliderWrapper = reviewsContainer ? reviewsContainer.parentElement : null; 
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+if (prevBtn && nextBtn && sliderWrapper) {
+    
+    function getScrollAmount() {
+    
+        const firstCard = reviewsContainer.querySelector('.review-card');
+        if (!firstCard) return sliderWrapper.offsetWidth; // Fallback
+        
+        // width CSS gap (25px) 
+        return firstCard.offsetWidth + 25; 
+    }
+
+    nextBtn.addEventListener('click', () => {
+        const scrollAmount = getScrollAmount();
+        // sliderWrapper ( .review-slider) smooth
+        sliderWrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+
+    prevBtn.addEventListener('click', () => {
+        const scrollAmount = getScrollAmount();
+        // sliderWrapper (means- .review-slider) work smooth
+        sliderWrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+}    </script>
+</body>
+
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpInHealth - Professional Workers Directory</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* 🎨 THEME VARIABLES */
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --color-highlight: #FFD700;
+            /* Gold */
+            --color-text: #e0e0e0;
+            --color-light-text: #999999;
+            --border-glow: rgba(255, 215, 0, 0.15);
+            --card-shadow-dark: rgba(0, 0, 0, 0.5);
+            --input-bg: #1c1c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-primary);
+            color: var(--color-text);
+            min-height: 100vh;
+        }
+
+        /* ------------------ NAVIGATION STYLES ------------------ */
+        .navbar {
+            background: var(--bg-primary);
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-glow);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 2px 10px var(--card-shadow-dark);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--color-highlight);
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-highlight);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            z-index: 2001;
+        }
+
+        .hamburger div {
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-highlight);
+            transition: all 0.3s linear;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 50px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-secondary);
+                border-top: 1px solid var(--border-glow);
+                padding: 10px 0;
+                box-shadow: 0 5px 10px var(--card-shadow-dark);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .nav-links a {
+                padding: 10px 20px;
+                display: block;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+        /* ------------------ END NAVIGATION STYLES ------------------ */
+
+
+        /* 🌟 HEADER */
+        header {
+            background: var(--bg-secondary);
+            color: var(--color-highlight);
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 3px solid var(--border-glow);
+            box-shadow: 0 5px 20px var(--card-shadow-dark);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        header p {
+            color: var(--color-light-text);
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* 🖼️ GRID & CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        /* Added section target for Service link */
+        #services {
+            padding-top: 20px;
+        }
+
+        /* Added section target for About link */
+        #about-us {
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 25px var(--card-shadow-dark);
+        }
+
+        #about-us h2 {
+            color: var(--color-highlight);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #about-us p {
+            color: var(--color-text);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+
+        /* ✨ EMPLOYEE CARD (NEO-MORPHIC STYLING) */
+        .employee-card {
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            border: 1px solid var(--border-glow);
+            overflow: hidden;
+            box-shadow: 8px 8px 15px var(--card-shadow-dark), -8px -8px 15px var(--card-shadow-dark), 0 0 20px rgba(255, 215, 0, 0.1);
+            transition: all 0.4s ease-in-out;
+            position: relative;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4), 0 0 50px rgba(255, 215, 0, 0.1);
+        }
+
+        .employee-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--color-highlight);
+        }
+
+        .employee-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .employee-info h3 {
+            margin: 0 0 5px;
+            font-size: 1.7em;
+            color: var(--color-highlight);
+            font-weight: 700;
+        }
+
+        .employee-info p {
+            margin: 0;
+            color: var(--color-text);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .employee-info p strong {
+            color: var(--color-light-text);
+            font-weight: 600;
+        }
+
+        /* 🟡 BUTTON STYLING */
+        .hire-btn {
+            background: var(--color-highlight);
+            color: #000;
+            font-weight: 700;
+            padding: 12px 25px;
+            margin-top: 15px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+            align-self: flex-start;
+        }
+
+        .hire-btn:hover {
+            background: #ffce00;
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* 📞 MODAL STYLING */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            padding: 35px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid var(--color-highlight);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.9);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .modal-content h2 {
+            color: var(--color-highlight);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .close {
+            float: right;
+            font-size: 32px;
+            color: var(--color-highlight);
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 300;
+        }
+
+        .close:hover {
+            color: #ffce00;
+            transform: scale(1.1);
+        }
+
+        /* 📋 FORM STYLING */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            color: var(--color-highlight);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: var(--input-bg);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: var(--color-text);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-highlight);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--color-highlight);
+            padding: 15px;
+            border: none;
+            font-weight: 700;
+            border-radius: 30px;
+            color: black;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .submit-btn:hover {
+            background: #ffce00;
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.6);
+        }
+
+        /* ⭐ NEW: Custom Alert/Toast Styling */
+        #customAlert {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 16px;
+            position: fixed;
+            z-index: 4000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s, visibility 0.5s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #customAlert.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #customAlert.success {
+            background-color: #16a34a;
+            /* Green */
+        }
+
+        #customAlert.error {
+            background-color: #dc2626;
+            /* Red */
+        }
+
+        /* ⬇️ FOOTER */
+        footer {
+            background: var(--bg-secondary);
+            color: var(--color-light-text);
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-glow);
+        }
+
+        /* 📱 RESPONSIVE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .container {
+                margin: 30px auto;
+            }
+
+            .employee-grid {
+                gap: 30px;
+            }
+
+            .employee-card img {
+                height: 200px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">HelpInHealth</a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" onclick="closeMenu()">Home</a></li>
+                <li><a href="service.html" onclick="closeMenu()">Services</a></li>
+                <li><a href="about.html" onclick="closeMenu()">About</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header id="home">
+        <h1><i class="fas fa-hand-holding-medical"></i> HelpInHealth</h1>
+        <p>Connecting You with **Elite Professional Healthcare Workers**</p>
+    </header>
+
+    <div class="container">
+        <section class="employee-grid" id="services">
+            <!-- Existing Cards (Individual Booking) -->
+            <div class="employee-card">
+                <img src="face.jpg" alt="Dr. Emily Johnson"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Doctor+A'">
+                <div class="employee-info">
+                    <h3>Dr. Emily Johnson</h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Cardiologist</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 12 years in cardiovascular medicine
+                    </p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Heart surgery, patient care, emergency
+                        response</p>
+                    <button class="hire-btn" onclick="openModal('Dr. Emily Johnson')">Hire Me</button>
+                </div>
+            </div>
+
+            <div class="employee-card">
+                <img src="face.jpg" alt="Nurse Michael Lee"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Nurse+B'">
+                <div class="employee-info">
+                    <h3>Nurse Michael Lee</h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Registered Nurse</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 8 years in intensive care units</p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Patient monitoring, wound care, medication
+                        administration</p>
+                    <button class="hire-btn" onclick="openModal('Nurse Michael Lee')">Hire Me</button>
+                </div>
+            </div>
+
+            <div class="employee-card">
+                <img src="face.jpg" alt="Therapist Sarah Kim"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Therapist+C'">
+                <div class="employee-info">
+                    <h3>Therapist Sarah Kim</h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Physical Therapist</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 10 years in rehabilitation therapy
+                    </p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Injury recovery, mobility training, pain
+                        management</p>
+                    <button class="hire-btn" onclick="openModal('Therapist Sarah Kim')">Hire Me</button>
+                </div>
+            </div>
+
+            <!-- NEW CARD FOR TEAM BOOKING -->
+            <div class="employee-card" style="border: 2px solid var(--color-highlight);">
+                <img src="https://placehold.co/400x250/222222/FFD700?text=Expert+Team" alt="Expert Healthcare Team">
+                <div class="employee-info">
+                    <h3>Expert Healthcare Team</h3>
+                    <p><i class="fas fa-users"></i> <strong>Position:</strong> Multi-Disciplinary Team</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> Collective 50+ years of diverse
+                        experience</p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Comprehensive care, facility staffing,
+                        long-term projects</p>
+                    <!-- IMPORTANT: The name passed here is 'Expert Healthcare Team' -->
+                    <button class="hire-btn" onclick="openModal('Expert Healthcare Team')">Book Team</button>
+                </div>
+            </div>
+
+            <!-- Other Existing Cards -->
+            <div class="employee-card">
+                <img src="massage-9607529_1280.png" alt="Dr. Alex Rodriguez"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Doctor+D'">
+                <div class="employee-info">
+                    <h3>Dr. Alex Rodriguez</h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Pediatrician</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 15 years in child healthcare</p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Child development, vaccinations, family
+                        counseling</p>
+                    <button class="hire-btn" onclick="openModal('Dr. Alex Rodriguez')">Hire Me</button>
+                </div>
+            </div>
+            <div class="employee-card">
+                <img src="massage-9607529_1280.png" alt="Dr. Priya Kapoor"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Doctor+E'">
+                <div class="employee-info">
+                    <h3>Dr. Priya Kapoor</h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Dermatologist</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 9 years in skin and cosmetology</p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Laser treatment, cosmetic procedures, skin
+                        disease diagnosis</p>
+                    <button class="hire-btn" onclick="openModal('Dr. Priya Kapoor')">Hire Me</button>
+                </div>
+            </div>
+
+            <div class="employee-card">
+                <img src="massage-9607529_1280.png" alt="Nurse Olivia Brown"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x250/333333/ffffff?text=Nurse+F'">
+                <div class="employee-info">
+                    <h3>Nurse Olivia Brown </h3>
+                    <p><i class="fas fa-briefcase"></i> <strong>Position:</strong> Oncology Nurse</p>
+                    <p><i class="fas fa-history"></i> <strong>Experience:</strong> 9 years in cancer care</p>
+                    <p><i class="fas fa-star"></i> <strong>Skills:</strong> Chemotherapy administration, patient
+                        support,
+                        symptom management</p>
+                    <button class="hire-btn" onclick="openModal('Nurse Olivia Brown')">Hire Me</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-us">
+            <h2>About HelpInHealth</h2>
+            <p>Welcome to HelpInHealth, your dedicated platform for finding and hiring elite healthcare professionals. We
+                connect hospitals, clinics, and individuals with vetted, experienced, and highly skilled doctors, nurses,
+                and specialized therapists.</p>
+            <p>Our mission is to ensure quality healthcare staffing is accessible, fast, and reliable. Every professional
+                listed is verified for licensing, experience, and commitment to patient care, guaranteeing the highest
+                standards for your health institution or personal needs.</p>
+        </section>
+
+    </div>
+
+    <div id="hireModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"><i class="fas fa-user-plus"></i> Submit Hire Request</h2>
+            <!-- action attribute हटाया गया क्योंकि हम Fetch API का उपयोग करेंगे -->
+            <form id="hireForm" onsubmit="submitForm(event)">
+                <input type="hidden" id="employeeName" name="employeeName">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address / Location</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="services">Service Details</label>
+                    <textarea id="services" name="services"
+                        placeholder="Describe the services, duration, or any specific details you require..."
+                        required></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">Submit Hire Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ⭐ Custom Alert/Toast UI -->
+    <div id="customAlert">
+        <span id="alertIcon"></span>
+        <span id="alertMessage"></span>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 HelpInHealth. All rights reserved. Connecting healthcare professionals with opportunities.</p>
+        <p id="userIdDisplay" style="font-size: 0.7rem; color: #555; margin-top: 10px;">User ID: Not applicable (MongoDB)</p>
+    </footer>
+<script>
+/* ------------------ UTILITY FUNCTIONS ------------------ */
+
+window.showCustomAlert = function (message, type = 'success') {
+    const alertBox = document.getElementById('customAlert');
+    const alertMessage = document.getElementById('alertMessage');
+    const alertIcon = document.getElementById('alertIcon');
+
+    alertMessage.textContent = message;
+    alertBox.className = type + ' show';
+
+    if (type === 'success') {
+        alertIcon.innerHTML = '<i class="fas fa-check-circle"></i>';
+    } else if (type === 'error') {
+        alertIcon.innerHTML = '<i class="fas fa-times-circle"></i>';
+    } else {
+        alertIcon.innerHTML = '<i class="fas fa-info-circle"></i>';
+    }
+
+    setTimeout(() => {
+        alertBox.classList.remove('show');
+    }, 3000);
+}
+
+window.toggleMenu = function () {
+    const navLinks = document.getElementById("navLinks");
+    navLinks.classList.toggle("active");
+}
+
+window.closeMenu = function () {
+    const navLinks = document.getElementById("navLinks");
+    navLinks.classList.remove("active");
+}
+
+window.openModal = function (employeeName) {
+    document.getElementById('employeeName').value = employeeName;
+    const title = document.getElementById('modalTitle');
+
+    if (employeeName === 'Expert Healthcare Team') {
+        title.innerHTML = '<i class="fas fa-user-shield"></i> Book Expert Team';
+    } else {
+        title.innerHTML = `<i class="fas fa-user-plus"></i> Submit Hire Request for ${employeeName}`;
+    }
+
+    document.getElementById('hireModal').style.display = 'flex';
+}
+
+window.closeModal = function () {
+    document.getElementById('hireModal').style.display = 'none';
+}
+
+window.onclick = function (event) {
+    const modal = document.getElementById('hireModal');
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+
+/* ------------------ LOCAL STORAGE FUNCTION ------------------ */
+
+function saveToLocalStorage(bookingData) {
+    let allBookings = JSON.parse(localStorage.getItem("teamBookings")) || [];
+    allBookings.push(bookingData);
+    localStorage.setItem("teamBookings", JSON.stringify(allBookings));
+}
+
+/* ------------------ SUBMISSION LOGIC ------------------ */
+
+window.submitForm = async function (event) {
+    event.preventDefault();
+
+    const submitBtn = document.getElementById('submitBtn');
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Processing Request...';
+
+    const formData = new FormData(event.target);
+    const data = Object.fromEntries(formData.entries());
+
+    const isTeamBooking = data.employeeName === "Expert Healthcare Team";
+
+    const bookingData = {
+        serviceType: isTeamBooking ? "Team Booking" : "Individual Hire",
+        workerOrTeam: data.employeeName,
+        clientName: data.fullName,
+        clientAddress: data.address,
+        clientPhone: data.phone,
+        clientEmail: data.email,
+        serviceDetails: data.services,
+        storedAt: new Date().toISOString()
+    };
+
+    console.log("Sending Booking Data to Backend:", bookingData);
+
+    /* STEP 1 — Save in LocalStorage */
+    saveToLocalStorage(bookingData);
+
+    /* STEP 2 — Send to MongoDB */
+    try {
+        const response = await fetch('http://localhost:5000/api/booking/add', { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(bookingData),
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            console.log("SUCCESS: Data saved to MongoDB.", result);
+            showCustomAlert("Booking successful! Saved to MongoDB + LocalStorage.", "success");
+        } else {
+            console.error("API Error:", result.error || response.statusText);
+            showCustomAlert(`Error submitting: ${result.error || 'Server error.'}`, "error");
+        }
+
+    } catch (error) {
+        console.error("Network Error:", error);
+        showCustomAlert("Network error: Could not connect to server.", "error");
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+    closeModal();
+    event.target.reset();
+}
+</script>
+
+</body>
+
+</html>
